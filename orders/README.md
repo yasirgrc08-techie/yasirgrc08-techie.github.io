@@ -2,6 +2,25 @@
 
 ## Current Deployment Status
 
+### Monthly personalized coaching
+
+The [Book a Session](https://yasirgrc08-techie.github.io/#sessions) grid includes **Personalized End-to-End Coaching** immediately after Company-Specific Interview Roadmap. The confirmed offer is **INR 1,999 total, paid once, for 30 consecutive daily 20-minute follow-up video calls**, including weekends. It is displayed as one month (30 days), not a recurring subscription or 30 separately charged sessions. No job or interview outcome is guaranteed.
+
+The new offer reuses the existing Razorpay and EmailJS booking flow. It selects a program start date and one daily slot. Coaching dates and past-slot checks use **Asia/Kolkata**, independent of the visitor's device timezone. Daily slots use the shared weekday/weekend window, 5 PM to 11 PM IST. A changed start date clears the old time selection. The start date counts as day one; the end date is start plus 29 days.
+
+Checkout charges exactly **199,900 paise**. Provider notes, the confirmation, email/fallback message and local booking record carry the monthly scope, date range and daily time. Local receipt data remains device-local, as described below; this feature does not introduce a server-side availability/reservation service or independently verify a client callback.
+
+The coaching calendar has one 20-minute event with `RRULE:FREQ=DAILY;COUNT=30`, UTC instants corresponding to the selected IST time, escaped text and a stable payment-based UID. The Teams link explicitly creates **only the first meeting**; the downloadable calendar covers the recurring schedule, and the coach coordinates the meeting link. Existing single-session offerings keep their original prices, durations and nonrecurring calendar behavior.
+
+Validate without real payments or email:
+
+```text
+node --test tests\coaching-booking.test.cjs
+node tests\coaching-booking.browser.cjs
+```
+
+The browser test uses an existing Playwright installation via `PLAYWRIGHT_MODULE`, a loopback preview, isolated storage and stubbed checkout/email integrations. It does not contact payment or email providers.
+
 The website records each successful browser checkout under its payment reference and never offers a clear/delete action or automatic expiry. Sessions, paid sheets, courses, CV access, and ATS reviews all feed this history. Existing booking, digital-product, and course receipts are copied into the ledger without modifying their original storage.
 
 **The shared backend is not deployed or connected.** No hosting credentials or webhook secret were available during this update. Until setup below is completed, the badge deliberately says **This device only**, not a fabricated site-wide total. Browser data can still be removed by the user, browser policy, storage failure, or switching devices. History backup/restore is additive and never replaces other orders.
