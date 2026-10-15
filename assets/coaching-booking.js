@@ -9,10 +9,14 @@
         type: 'coaching',
         name: 'Personalized End-to-End Coaching',
         price: 1999,
-        duration: 20,
-        days: 30,
+        duration: 30,
+        days: 28,
+        weeks: 4,
+        sessionCount: 8,
+        weekdays: Object.freeze([3, 6]),
+        productId: 'coaching-4-weeks',
         timeZone: 'Asia/Kolkata',
-        scope: '30 daily follow-ups / 20 minutes each',
+        scope: '8 sessions over 4 weeks / 30 minutes each',
     });
     const pad = value => String(value).padStart(2, '0');
 
@@ -49,7 +53,7 @@
         return Array.from({ length: 14 }, (_, index) => {
             const key = addDays(today, index);
             return { key, display: displayDate(key), dow: parseDate(key).getUTCDay() };
-        });
+        }).filter(day => offer.weekdays.includes(day.dow));
     }
 
     function clock(minutes) {
@@ -62,9 +66,11 @@
     }
 
     function firstStart(date, minutes) {
-        parseDate(date);
+        if (!offer.weekdays.includes(parseDate(date).getUTCDay())) {
+            throw new RangeError('Choose a Wednesday or Saturday for your first coaching session.');
+        }
         if (!Number.isSafeInteger(minutes) || minutes < 17 * 60 || minutes > 23 * 60 - offer.duration || minutes % offer.duration !== 0) {
-            throw new RangeError('Choose a daily 20-minute slot between 5 PM and 11 PM IST.');
+            throw new RangeError('Choose a 30-minute evening slot between 5 PM and 11 PM IST.');
         }
         return new Date(date + 'T' + pad(Math.floor(minutes / 60)) + ':' + pad(minutes % 60) + ':00+05:30');
     }
@@ -86,11 +92,20 @@
         }
         const start = firstStart(booking.dateRaw, booking.slotMinutes);
         const time = slotLabel(booking.slotMinutes);
-        if (booking.time !== time) throw new RangeError('Choose the daily coaching time again.');
-        const endDate = addDays(booking.dateRaw, offer.days - 1);
+        if (booking.time !== time) throw new RangeError('Choose the Wednesday/Saturday coaching time again.');
+        const sessions = Array.from({ length: offer.days }, (_, index) => addDays(booking.dateRaw, index))
+            .filter(date => offer.weekdays.includes(parseDate(date).getUTCDay()))
+            .map(date => {
+                const starts = firstStart(date, booking.slotMinutes);
+                return { date, start: starts.toISOString(), end: new Date(starts.getTime() + offer.duration * 60000).toISOString() };
+            });
+        if (sessions.length !== offer.sessionCount) throw new Error('The four-week coaching schedule must contain exactly eight sessions.');
+        const endDate = sessions[sessions.length - 1].date;
         return {
-            days: offer.days, minutesPerCall: offer.duration, timeZone: offer.timeZone,
+            days: offer.days, weeks: offer.weeks, sessionCount: sessions.length, weekdays: [...offer.weekdays],
+            productId: offer.productId, minutesPerCall: offer.duration, timeZone: offer.timeZone,
             startDate: booking.dateRaw, endDate, slotMinutes: booking.slotMinutes, time,
+            periodEndDate: addDays(booking.dateRaw, offer.days - 1), sessions,
             dateRange: displayDate(booking.dateRaw) + ' to ' + displayDate(endDate),
             firstStart: start.toISOString(),
             firstEnd: new Date(start.getTime() + offer.duration * 60000).toISOString(),
@@ -100,14 +115,14 @@
     function assertBookable(booking, now = new Date()) {
         const plan = schedule(booking);
         if (!slots(plan.startDate, now).some(slot => slot.minutes === plan.slotMinutes)) {
-            throw new RangeError('That start time has passed. Choose a future daily coaching slot.');
+            throw new RangeError('That start time has passed. Choose a future Wednesday or Saturday evening slot.');
         }
         return plan;
     }
 
     function description(booking) {
         const plan = schedule(booking);
-        return offer.name + ' | ' + offer.scope + ' | ' + plan.dateRange + ' | ' + plan.time + ' IST daily | INR 1,999 total, one payment.';
+        return offer.name + ' | ' + offer.scope + ' | ' + plan.dateRange + ' | ' + plan.time + ' IST on Wednesdays and Saturdays | INR 1,999 total, one payment.';
     }
 
     const escapeICS = value => String(value).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
@@ -138,21 +153,21 @@
             'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YasirSharfi//MonthlyCoaching//EN', 'CALSCALE:GREGORIAN',
             'BEGIN:VEVENT', 'UID:coaching-' + booking.paymentId + '@yasirgrc08-techie.github.io',
             'DTSTAMP:' + stamp(now), 'DTSTART:' + stamp(plan.firstStart), 'DTEND:' + stamp(plan.firstEnd),
-            'RRULE:FREQ=DAILY;COUNT=30',
+            'RRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=WE,SA;COUNT=8;WKST=MO',
             'SUMMARY:' + escapeICS(offer.name + ' - ' + booking.userName),
             'DESCRIPTION:' + escapeICS(details),
             'ORGANIZER;CN=Yasir Arafat Sharfi:mailto:yasir.grc08@gmail.com',
             'STATUS:CONFIRMED', 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY',
-            'DESCRIPTION:Daily coaching follow-up in 15 minutes', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR',
+            'DESCRIPTION:30-minute coaching session in 15 minutes', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR',
         ].map(foldLine).join('\r\n') + '\r\n';
     }
 
     function teamsUrl(booking) {
         const plan = schedule(booking);
         const parameters = new URLSearchParams({
-            subject: offer.name + ' - first follow-up - ' + booking.userName,
+            subject: offer.name + ' - first session - ' + booking.userName,
             startTime: plan.firstStart, endTime: plan.firstEnd, attendees: booking.userEmail,
-            content: description(booking) + '\nThis link creates the first call only. Use the 30-day calendar file for the recurring schedule.',
+            content: description(booking) + '\nThis link creates the first session only. Use the eight-session calendar file for the Wednesday and Saturday schedule.',
         });
         return 'https://teams.microsoft.com/l/meeting/new?' + parameters;
     }

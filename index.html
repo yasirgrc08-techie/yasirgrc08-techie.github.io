@@ -299,6 +299,10 @@
         .session-scope { color: var(--text-2); font-size: .78rem; line-height: 1.6; margin: -.5rem 0 1rem; }
         .coaching-note { color: var(--text-2); font-size: .82rem; line-height: 1.65; margin: 0 0 1rem; }
         .coaching-summary .summary-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; align-items: start; }
+        .coaching-dates { margin-top: 1rem; font-size: .8rem; text-align: left; }
+        .coaching-dates summary { cursor: pointer; font-weight: 600; min-height: 36px; }
+        .coaching-dates ol { padding-left: 1.25rem; }
+        .coaching-dates li { margin: .45rem 0; }
         #personalized-coaching { scroll-margin-top: 100px; }
         .session-price { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-bottom: 1.25rem; }
         .session-price .current { font-size: 1.5rem; font-weight: 800; color: var(--text); }
@@ -653,7 +657,7 @@
     <script defer src="assets/order-config.js?v=20260921-updates"></script>
     <script defer src="assets/order-history.js?v=20260921-updates"></script>
     <script defer src="assets/site-assistant-config.js?v=20260921"></script>
-    <script defer src="assets/site-assistant-core.js?v=20261013-coaching"></script>
+    <script defer src="assets/site-assistant-core.js?v=20261015-weekly-coaching"></script>
     <script defer src="assets/site-assistant.js?v=20260921-workflows"></script>
 </head>
 <body>
@@ -1287,13 +1291,13 @@
         <div class="session-card" id="personalized-coaching">
             <div class="session-icon" aria-hidden="true">&#129309;</div>
             <div class="session-name">Personalized End-to-End Coaching</div>
-            <div class="session-type">1 month (30 consecutive days)<br>20-minute daily 1:1 follow-up &middot; Video call</div>
+            <div class="session-type">4 weeks &middot; 2 dedicated sessions every week<br>Wednesday evening &middot; 30 minutes<br>Saturday evening &middot; 30 minutes<br>1:1 video coaching</div>
             <p class="session-type">Personalized guidance, progress reviews and clear next steps for your career and interview preparation.</p>
             <div class="session-price">
                 <span class="current" aria-label="Total program price: 1999 rupees">&#8377;1,999</span>
             </div>
-            <p class="session-scope">One payment covers all 30 calls.<br>No automatic renewal.</p>
-            <a href="#" onclick="openBooking('coaching','Personalized End-to-End Coaching',1999,20);return false;" class="session-btn">Book Coaching &rarr;</a>
+            <p class="session-scope">One payment covers all 8 sessions.<br>No automatic renewal.</p>
+            <a href="#" onclick="openBooking('coaching','Personalized End-to-End Coaching',1999,30);return false;" class="session-btn">Book Coaching &rarr;</a>
         </div>
     </div>
 </section>
@@ -1681,7 +1685,7 @@
             <!-- Step 1: Pick Date -->
             <div class="modal-step active" id="step1">
                 <div class="selected-session-tag" id="selectedTag"></div>
-                <p class="coaching-note" id="coachingDateNote" hidden>&#8377;1,999 total for 30 daily 20-minute follow-ups, including weekends. Choose the first day; the program ends after call 30. No automatic renewal.</p>
+                <p class="coaching-note" id="coachingDateNote" hidden>&#8377;1,999 total for 4 weeks: one 30-minute session on Wednesday evening and one 30-minute session on Saturday evening each week. Choose your first Wednesday or Saturday. All 8 sessions are included; no automatic renewal.</p>
                 <div class="form-group">
                     <label class="form-label" id="bookingDateLabel">Select a Date</label>
                     <div class="date-grid" id="dateGrid"></div>
@@ -1691,7 +1695,7 @@
             <!-- Step 2: Pick Time -->
             <div class="modal-step" id="step2">
                 <div class="selected-session-tag" id="selectedTag2"></div>
-                <p class="coaching-note" id="coachingTimeNote" hidden>Your selected time repeats every day for all 30 calls. All times are IST (Asia/Kolkata); daily slots are between 5 PM and 11 PM so they also fit weekday availability.</p>
+                <p class="coaching-note" id="coachingTimeNote" hidden>Choose one evening time for both days. It repeats every Wednesday and Saturday for 8 sessions over 4 weeks, 30 minutes each. All times are IST (Asia/Kolkata), between 5 PM and 11 PM.</p>
                 <div class="form-group">
                     <label class="form-label" id="bookingTimeLabel">Select a Time Slot</label>
                     <div class="time-grid" id="timeGrid"></div>
@@ -1741,7 +1745,7 @@
                         <button class="modal-btn-primary" id="bookingCalendarBtn" style="width:auto;padding:10px 20px;border-radius:10px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:var(--sans);" onclick="downloadICS()">&#128197; Add to Calendar (.ics)</button>
                         <button class="modal-btn-primary" id="bookingTeamsBtn" style="width:auto;padding:10px 20px;border-radius:10px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:var(--sans);background:var(--cyan);" onclick="openTeamsMeeting()">&#128247; Create Teams Meeting</button>
                     </div>
-                    <p class="coaching-note" id="coachingSuccessNote" hidden style="margin-top:1rem;">The calendar file includes all 30 daily calls. The Teams link prefills only the first meeting; Yasir will coordinate the meeting link with you. Preparation support does not guarantee a job or interview result.</p>
+                    <p class="coaching-note" id="coachingSuccessNote" hidden style="margin-top:1rem;">The calendar file includes all 8 Wednesday/Saturday sessions, 30 minutes each. The Teams link prefills only the first meeting; Yasir will coordinate the meeting link with you. Preparation support does not guarantee a job or interview result.</p>
                     <p style="color:var(--text-3);font-size:.8rem;margin-top:1rem;">After the session, a feedback link will be included in your confirmation email.</p>
                     <button class="modal-btn modal-btn-primary" style="margin-top:1rem;" onclick="closeBooking()">Done</button>
                 </div>
@@ -1781,7 +1785,7 @@
 </div>
 
 <!-- Razorpay Checkout Script -->
-<script src="assets/coaching-booking.js?v=20261013-monthly"></script>
+<script src="assets/coaching-booking.js?v=20261015-weekly"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <!-- EmailJS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -2055,11 +2059,11 @@
         if (coaching) { name = MonthlyCoaching.offer.name; price = MonthlyCoaching.offer.price; duration = MonthlyCoaching.offer.duration; }
         booking = { type, name, price, duration, date: '', time: '', userName: '', userEmail: '', userPhone: '', userMsg: '', dateRaw: '', dateDow: 0, slotMinutes: null };
         document.getElementById('modalTitle').textContent = 'Book: ' + name;
-        document.getElementById('bookingDateLabel').textContent = coaching ? 'Select Your Program Start Date (IST)' : 'Select a Date';
-        document.getElementById('bookingTimeLabel').textContent = coaching ? 'Select Your Daily 20-Minute Slot (IST)' : 'Select a Time Slot';
+        document.getElementById('bookingDateLabel').textContent = coaching ? 'Select Your First Wednesday or Saturday (IST)' : 'Select a Date';
+        document.getElementById('bookingTimeLabel').textContent = coaching ? 'Select Your 30-Minute Evening Slot (IST)' : 'Select a Time Slot';
         ['coachingDateNote', 'coachingTimeNote', 'coachingSuccessNote'].forEach(id => { document.getElementById(id).hidden = !coaching; });
         ['bookingSummary', 'successSummary'].forEach(id => { document.getElementById(id).classList.toggle('coaching-summary', coaching); });
-        document.getElementById('bookingCalendarBtn').textContent = coaching ? '\u{1F4C5} Add All 30 Calls to Calendar (.ics)' : '\u{1F4C5} Add to Calendar (.ics)';
+        document.getElementById('bookingCalendarBtn').textContent = coaching ? '\u{1F4C5} Add All 8 Sessions to Calendar (.ics)' : '\u{1F4C5} Add to Calendar (.ics)';
         document.getElementById('bookingTeamsBtn').textContent = coaching ? '\u{1F4F7} Create First Teams Meeting' : '\u{1F4F7} Create Teams Meeting';
         document.getElementById('toStep2Btn').disabled = true;
         document.getElementById('toStep3Btn').disabled = true;
@@ -2196,7 +2200,7 @@
                 const notice = document.createElement('p');
                 notice.className = 'coaching-note';
                 notice.setAttribute('role', 'status');
-                notice.textContent = 'No future daily slots remain on this date. Go back and choose another start date.';
+                notice.textContent = 'No future evening slots remain on this date. Go back and choose another Wednesday or Saturday.';
                 grid.appendChild(notice);
             }
             return;
@@ -2276,10 +2280,14 @@
 
     function coachingSummary(plan) {
         return '<div class="summary-row"><span class="label">Program</span><span class="value">Personalized End-to-End Coaching</span></div>' +
-            '<div class="summary-row"><span class="label">Includes</span><span class="value">30 daily calls, 20 minutes each</span></div>' +
-            '<div class="summary-row"><span class="label">Dates</span><span class="value">' + plan.dateRange + '</span></div>' +
-            '<div class="summary-row"><span class="label">Daily time</span><span class="value">' + plan.time + ' IST</span></div>' +
-            '<div class="summary-row total"><span class="label">Total, paid once</span><span class="value">₹1,999</span></div>';
+            '<div class="summary-row"><span class="label">Includes</span><span class="value">8 dedicated sessions over 4 weeks, 30 minutes each</span></div>' +
+            '<div class="summary-row"><span class="label">Days</span><span class="value">Wednesday and Saturday evenings</span></div>' +
+            '<div class="summary-row"><span class="label">Session dates</span><span class="value">' + plan.dateRange + '</span></div>' +
+            '<div class="summary-row"><span class="label">Both days</span><span class="value">' + plan.time + ' IST</span></div>' +
+            '<div class="summary-row total"><span class="label">Total, paid once</span><span class="value">₹1,999</span></div>' +
+            '<details class="coaching-dates"><summary>See all 8 session dates (IST)</summary><ol>' +
+            plan.sessions.map(session => '<li>' + MonthlyCoaching.displayDate(session.date) + ' / ' + plan.time + ' IST</li>').join('') +
+            '</ol></details>';
     }
 
     function validateStep3() {
@@ -2355,13 +2363,14 @@
             },
             notes: {
                 site_id: 'yasir-portfolio',
-                product_id: coaching ? 'coaching-30-days' : 'session',
+                product_id: coaching ? MonthlyCoaching.offer.productId : 'session',
                 session: booking.name,
                 date: booking.date,
                 time: booking.time,
                 customer_name: booking.userName,
                 customer_email: booking.userEmail,
-                ...(coaching ? { program_days: String(plan.days), minutes_per_call: String(plan.minutesPerCall),
+                ...(coaching ? { program_days: String(plan.days), program_weeks: String(plan.weeks), session_count: String(plan.sessionCount),
+                    session_days: 'Wednesday, Saturday', minutes_per_call: String(plan.minutesPerCall),
                     start_date: plan.startDate, end_date: plan.endDate, time_zone: plan.timeZone } : {})
             }
         };
@@ -2378,7 +2387,7 @@
         booking.paymentId = paymentId;
         const plan = booking.type === 'coaching' ? MonthlyCoaching.schedule(booking) : null;
         // Track booking
-        addBookingTracker(plan ? booking.name + ' (30 daily follow-ups)' : booking.name, booking.userName, booking.userEmail, booking.userPhone, booking.price, paymentId, plan ? plan.dateRange : booking.date, plan ? plan.time + ' IST daily' : booking.time, plan);
+        addBookingTracker(plan ? booking.name + ' (8 sessions over 4 weeks)' : booking.name, booking.userName, booking.userEmail, booking.userPhone, booking.price, paymentId, plan ? plan.dateRange : booking.date, plan ? plan.time + ' IST on Wednesdays and Saturdays' : booking.time, plan);
         // Show success step
         const successHtml = `
             <div class="summary-row"><span class="label">Session</span><span class="value">${booking.name}</span></div>
@@ -2388,9 +2397,8 @@
             <div class="summary-row"><span class="label">Payment ID</span><span class="value" style="font-family:var(--mono);font-size:.8rem;">${paymentId}</span></div>
             <div class="summary-row total"><span class="label">Paid</span><span class="value">₹${booking.price}</span></div>
         `;
-        document.getElementById('successSummary').innerHTML = successHtml;
+        document.getElementById('successSummary').innerHTML = plan ? coachingSummary(plan) : successHtml;
         if (plan) {
-            document.getElementById('successSummary').innerHTML = coachingSummary(plan);
             const reference = document.createElement('p');
             reference.textContent = 'Booked by ' + booking.userName + ' / Payment ID: ' + paymentId;
             document.getElementById('successSummary').appendChild(reference);
@@ -2406,9 +2414,9 @@
         const plan = booking.type === 'coaching' ? MonthlyCoaching.schedule(booking) : null;
         const templateParams = {
             session: booking.name,
-            duration: plan ? '30 daily follow-ups, 20 minutes each' : booking.duration ? booking.duration + ' mins' : 'N/A',
+            duration: plan ? '8 sessions over 4 weeks, 30 minutes each' : booking.duration ? booking.duration + ' mins' : 'N/A',
             date: plan ? plan.dateRange : booking.date,
-            time: plan ? plan.time + ' IST every day' : booking.time,
+            time: plan ? plan.time + ' IST every Wednesday and Saturday' : booking.time,
             name: booking.userName,
             email: booking.userEmail,
             phone: booking.userPhone,
@@ -2480,7 +2488,7 @@
             const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'Personalized_Coaching_30_Days_' + booking.dateRaw + '.ics';
+            link.download = 'Personalized_Coaching_8_Sessions_' + booking.dateRaw + '.ics';
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -2726,11 +2734,11 @@
     function addBookingTracker(service,client,email,phone,amount,paymentId,date,time,program){
         if (!/^pay_[A-Za-z0-9]{6,40}$/.test(paymentId || '')) return;
         var booked = new Date().toISOString();
-        window.SiteOrders?.recordPurchase({ paymentId: paymentId, productId: program ? 'coaching-30-days' : 'session', product: service, amount: Math.round(Number(amount) * 100), currency: 'INR', createdAt: booked });
+        window.SiteOrders?.recordPurchase({ paymentId: paymentId, productId: program ? program.productId : 'session', product: service, amount: Math.round(Number(amount) * 100), currency: 'INR', createdAt: booked });
         try {
             var bookings = JSON.parse(localStorage.getItem('yas_bookings') || '[]');
             if (Array.isArray(bookings) && !bookings.some(function(item){return item.paymentId === paymentId;})) {
-                bookings.push({id:Date.now(),service:service,client:client,email:email,phone:phone,amount:amount,paymentId:paymentId,date:date||'',time:time||'',booked:booked,...(program ? {product:'coaching-30-days',program:program} : {})});
+                bookings.push({id:Date.now(),service:service,client:client,email:email,phone:phone,amount:amount,paymentId:paymentId,date:date||'',time:time||'',booked:booked,...(program ? {product:program.productId,program:program} : {})});
                 localStorage.setItem('yas_bookings', JSON.stringify(bookings));
             }
         } catch (error) {

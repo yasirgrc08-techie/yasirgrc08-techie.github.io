@@ -2,15 +2,19 @@
 
 ## Current Deployment Status
 
-### Monthly personalized coaching
+### Four-week personalized coaching
 
-The [Book a Session](https://yasirgrc08-techie.github.io/#sessions) grid includes **Personalized End-to-End Coaching** immediately after Company-Specific Interview Roadmap. The confirmed offer is **INR 1,999 total, paid once, for 30 consecutive daily 20-minute follow-up video calls**, including weekends. It is displayed as one month (30 days), not a recurring subscription or 30 separately charged sessions. No job or interview outcome is guaranteed.
+The [Book a Session](https://yasirgrc08-techie.github.io/#sessions) grid includes **Personalized End-to-End Coaching** immediately after Company-Specific Interview Roadmap. The current offer is **INR 1,999 total, paid once, for four weeks and eight dedicated 1:1 video sessions**: **30 minutes on Wednesday evening and 30 minutes on Saturday evening each week**. There is no automatic renewal or promised job/interview outcome.
 
-The new offer reuses the existing Razorpay and EmailJS booking flow. It selects a program start date and one daily slot. Coaching dates and past-slot checks use **Asia/Kolkata**, independent of the visitor's device timezone. Daily slots use the shared weekday/weekend window, 5 PM to 11 PM IST. A changed start date clears the old time selection. The start date counts as day one; the end date is start plus 29 days.
+The offer reuses the existing Razorpay and EmailJS flow. Customers choose their first **Wednesday or Saturday within the next 14 days**, then one common **30-minute evening slot between 5 PM and 11 PM IST** for both weekdays. Dates and past-slot checks use **Asia/Kolkata**, independent of the device timezone. A changed start date clears the old time. The preview lists all eight sessions: four Wednesdays and four Saturdays within a rolling 28-day period. The displayed session end date is the eighth call, while `periodEndDate` records the end of the four-week period.
 
-Checkout charges exactly **199,900 paise**. Provider notes, the confirmation, email/fallback message and local booking record carry the monthly scope, date range and daily time. Local receipt data remains device-local, as described below; this feature does not introduce a server-side availability/reservation service or independently verify a client callback.
+Checkout still charges exactly **199,900 paise**, using the new product ID `coaching-4-weeks`. Provider notes include four weeks, eight sessions, Wednesday/Saturday, 30 minutes, the first/last session dates and timezone. Confirmation, email/fallback text and the local receipt use the same schedule. Local receipt data remains device-local; this feature does not introduce a server-side availability/reservation service or independently verify a client callback.
 
-The coaching calendar has one 20-minute event with `RRULE:FREQ=DAILY;COUNT=30`, UTC instants corresponding to the selected IST time, escaped text and a stable payment-based UID. The Teams link explicitly creates **only the first meeting**; the downloadable calendar covers the recurring schedule, and the coach coordinates the meeting link. Existing single-session offerings keep their original prices, durations and nonrecurring calendar behavior.
+The calendar has one **30-minute** event with `RRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=WE,SA;COUNT=8;WKST=MO`. Its UTC timestamps correspond to the same chosen IST evening time on both days. The downloaded recurrence is checked against the eight dates shown in the booking preview, including Wednesday/Saturday starts and month, year and leap-year boundaries. Text escaping, folded lines and the payment-based UID remain.
+
+The Teams link explicitly creates **only the first meeting**; the calendar file covers the eight-session schedule, and the coach coordinates the meeting link. Existing single-session offers retain their prices, durations and nonrecurring calendars.
+
+This change applies to new bookings. Historical `coaching-30-days` receipts retain their original 30-day, daily 20-minute terms; they are not rewritten by loading the updated site. Previously downloaded/imported calendar files are not automatically changed or cancelled. Coordinate any existing customer's revised terms and calendar separately.
 
 Validate without real payments or email:
 

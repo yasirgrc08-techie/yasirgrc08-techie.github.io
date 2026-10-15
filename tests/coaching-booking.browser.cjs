@@ -22,6 +22,18 @@ async function main() {
     const browser = await chromium.launch({ channel: 'msedge', headless: true });
     try {
         const context = await browser.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+        const historical = {
+            id: 1, service: 'Personalized End-to-End Coaching (30 daily follow-ups)',
+            client: 'Historical test customer', email: 'historical@example.test', phone: '9000000000',
+            amount: 1999, paymentId: 'pay_HistoricalCoaching01', date: '1 October to 30 October 2026',
+            time: '5:00 PM - 5:20 PM IST daily', booked: '2026-10-01T10:00:00.000Z', product: 'coaching-30-days',
+            program: { days: 30, minutesPerCall: 20, startDate: '2026-10-01', endDate: '2026-10-30' },
+        };
+        await context.addInitScript(record => {
+            if (location.protocol === 'http:' && localStorage.getItem('yas_bookings') === null) {
+                localStorage.setItem('yas_bookings', JSON.stringify([record]));
+            }
+        }, historical);
         await context.route('**/*', async route => {
             const url = route.request().url();
             if (url.startsWith(origin + '/')) return route.continue();
@@ -43,12 +55,14 @@ async function main() {
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
-        await page.clock.setFixedTime(new Date('2026-10-13T12:00:00Z'));
+        await page.clock.setFixedTime(new Date('2026-10-14T12:00:00Z'));
         await page.goto(origin + '/#sessions');
         const card = page.locator('#personalized-coaching');
         await card.scrollIntoViewIfNeeded();
         await page.waitForFunction(() => document.querySelector('#sessions .reveal').classList.contains('visible') || getComputedStyle(document.querySelector('#personalized-coaching')).opacity === '1');
         assert.match(await card.textContent(), /1,999/);
+        assert.match(await card.textContent(), /Wednesday evening.*30 minutes/);
+        assert.match(await card.textContent(), /Saturday evening.*30 minutes/);
         const placement = await card.evaluate(node => {
             const previous = node.previousElementSibling;
             const a = node.getBoundingClientRect(), b = previous.getBoundingClientRect();
@@ -58,24 +72,29 @@ async function main() {
         assert.ok(placement.sameRow && placement.rightOfPrevious, JSON.stringify(placement));
         await card.getByRole('link', { name: /Book Coaching/ }).click();
         assert.ok(await page.locator('#coachingDateNote').isVisible());
-        assert.equal(await page.locator('#dateGrid .date-btn').count(), 14);
-        assert.equal(await page.locator('#dateGrid .date-btn').first().getAttribute('data-date'), '2026-10-13');
+        assert.equal(await page.locator('#dateGrid .date-btn').count(), 4);
+        assert.equal(await page.locator('#dateGrid .date-btn').first().getAttribute('data-date'), '2026-10-14');
+        const offeredDates = await page.locator('#dateGrid .date-btn').evaluateAll(buttons => buttons.map(button => button.dataset.date));
+        assert.ok(offeredDates.every(date => [3, 6].includes(new Date(date + 'T00:00:00Z').getUTCDay())));
         assert.ok(await page.locator('#toStep2Btn').isDisabled());
         assert.ok(await page.locator('#toStep3Btn').isDisabled());
-        await page.locator('#dateGrid [data-date="2026-10-13"]').click();
+        await page.locator('#dateGrid [data-date="2026-10-14"]').click();
         await page.locator('#toStep2Btn').click();
-        assert.equal(await page.locator('#timeGrid .time-btn').first().getAttribute('data-minutes'), '1060');
+        assert.equal(await page.locator('#timeGrid .time-btn').first().getAttribute('data-minutes'), '1080');
         await page.locator('#timeGrid .time-btn').first().click();
         await page.locator('#step2 .modal-btn-back').click();
-        await page.locator('#dateGrid [data-date="2026-10-14"]').click();
+        await page.locator('#dateGrid [data-date="2026-10-17"]').click();
         assert.ok(await page.locator('#toStep3Btn').isDisabled(), 'Changing date must clear the old slot');
         await page.locator('#toStep2Btn').click();
-        assert.equal(await page.locator('#timeGrid .time-btn').count(), 18);
+        assert.equal(await page.locator('#timeGrid .time-btn').count(), 12);
         await page.locator('#timeGrid [data-minutes="1020"]').click();
         await page.locator('#toStep3Btn').click();
-        assert.match(await page.locator('#bookingSummary').textContent(), /30 daily calls, 20 minutes each/);
-        assert.match(await page.locator('#bookingSummary').textContent(), /12 Nov 2026/);
+        assert.match(await page.locator('#bookingSummary').textContent(), /8 dedicated sessions over 4 weeks, 30 minutes each/);
+        assert.match(await page.locator('#bookingSummary').textContent(), /11 Nov 2026/);
         assert.match(await page.locator('#bookingSummary').textContent(), /Total, paid once.*1,999/);
+        await page.locator('#bookingSummary .coaching-dates summary').click();
+        assert.equal(await page.locator('#bookingSummary .coaching-dates li').count(), 8);
+        assert.ok((await page.locator('#bookingSummary .coaching-dates li').allTextContents()).every(line => /^(Wed|Sat)/.test(line) && line.includes('5:00 PM') && line.includes('5:30 PM IST')));
         await page.locator('#bookName').fill('Coaching Test Learner');
         await page.locator('#bookEmail').fill('learner@example.test');
         await page.locator('#bookPhone').fill('9000000000');
@@ -88,46 +107,60 @@ async function main() {
         assert.equal(checkout.amount, 199900);
         assert.equal(checkout.currency, 'INR');
         assert.equal(checkout.opened, 1);
-        assert.match(checkout.description, /30 daily follow-ups/);
-        assert.equal(checkout.notes.product_id, 'coaching-30-days');
-        assert.equal(checkout.notes.program_days, '30');
-        assert.equal(checkout.notes.minutes_per_call, '20');
-        assert.equal(checkout.notes.start_date, '2026-10-14');
-        assert.equal(checkout.notes.end_date, '2026-11-12');
+        assert.match(checkout.description, /8 sessions over 4 weeks/);
+        assert.match(checkout.description, /Wednesdays and Saturdays/);
+        assert.equal(checkout.notes.product_id, 'coaching-4-weeks');
+        assert.equal(checkout.notes.program_days, '28');
+        assert.equal(checkout.notes.program_weeks, '4');
+        assert.equal(checkout.notes.session_count, '8');
+        assert.equal(checkout.notes.session_days, 'Wednesday, Saturday');
+        assert.equal(checkout.notes.minutes_per_call, '30');
+        assert.equal(checkout.notes.start_date, '2026-10-17');
+        assert.equal(checkout.notes.end_date, '2026-11-11');
         assert.equal(checkout.notes.time_zone, 'Asia/Kolkata');
+        assert.ok(Object.keys(checkout.notes).length <= 15);
+        assert.ok(Object.values(checkout.notes).every(value => typeof value === 'string' && value.length <= 256));
         await page.evaluate(() => checkoutOptions.handler({ razorpay_payment_id: 'pay_CoachingTest01' }));
         assert.ok(await page.locator('#step4').isVisible());
-        assert.match(await page.locator('#successSummary').textContent(), /30 daily calls, 20 minutes each/);
+        assert.match(await page.locator('#successSummary').textContent(), /8 dedicated sessions over 4 weeks, 30 minutes each/);
         assert.match(await page.locator('#bookingTeamsBtn').textContent(), /First Teams Meeting/);
         const saved = await page.evaluate(() => ({
             email: sentEmail,
-            record: JSON.parse(localStorage.getItem('yas_bookings'))[0],
-            ledger: SiteOrders.getOrders()[0],
+            record: JSON.parse(localStorage.getItem('yas_bookings')).find(row => row.paymentId === 'pay_CoachingTest01'),
+            ledger: SiteOrders.getOrders().find(row => row.paymentId === 'pay_CoachingTest01'),
+            historical: JSON.parse(localStorage.getItem('yas_bookings')).find(row => row.paymentId === 'pay_HistoricalCoaching01'),
         }));
-        assert.match(saved.email.duration, /30 daily follow-ups, 20 minutes each/);
-        assert.match(saved.email.date, /12 Nov 2026/);
-        assert.match(saved.email.time, /IST every day/);
-        assert.equal(saved.record.program.days, 30);
-        assert.equal(saved.record.program.endDate, '2026-11-12');
+        assert.match(saved.email.duration, /8 sessions over 4 weeks, 30 minutes each/);
+        assert.match(saved.email.date, /11 Nov 2026/);
+        assert.match(saved.email.time, /IST every Wednesday and Saturday/);
+        assert.equal(saved.record.program.days, 28);
+        assert.equal(saved.record.program.sessionCount, 8);
+        assert.equal(saved.record.program.minutesPerCall, 30);
+        assert.equal(saved.record.program.sessions.length, 8);
+        assert.equal(saved.record.program.endDate, '2026-11-11');
         assert.equal(saved.ledger.amount, 199900);
-        assert.equal(saved.ledger.productId, 'coaching-30-days');
+        assert.equal(saved.ledger.productId, 'coaching-4-weeks');
+        assert.deepEqual(saved.historical, historical);
         const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#bookingCalendarBtn').click()]);
         assert.equal(await download.failure(), null);
         const calendar = fs.readFileSync(await download.path(), 'utf8');
-        assert.match(calendar, /RRULE:FREQ=DAILY;COUNT=30/);
-        assert.match(calendar, /DTSTART:20261014T113000Z/);
-        assert.match(calendar, /DTEND:20261014T115000Z/);
+        assert.match(calendar, /RRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=WE,SA;COUNT=8;WKST=MO/);
+        assert.match(calendar, /DTSTART:20261017T113000Z/);
+        assert.match(calendar, /DTEND:20261017T120000Z/);
+        assert.ok(!calendar.includes('FREQ=DAILY'));
+        assert.match(download.suggestedFilename(), /8_Sessions/);
         await page.evaluate(() => { window.open = url => { window.testMeetingURL = url; }; });
         await page.locator('#bookingTeamsBtn').click();
         const meeting = new URL(await page.evaluate(() => testMeetingURL));
-        assert.equal(meeting.searchParams.get('startTime'), '2026-10-14T11:30:00.000Z');
-        assert.match(meeting.searchParams.get('content'), /first call only/);
+        assert.equal(meeting.searchParams.get('startTime'), '2026-10-17T11:30:00.000Z');
+        assert.equal(meeting.searchParams.get('endTime'), '2026-10-17T12:00:00.000Z');
+        assert.match(meeting.searchParams.get('content'), /first session only/);
         await page.evaluate(() => closeBooking());
         await page.evaluate(() => openBooking('career', 'Career Guidance (VC)', 299, 60));
         assert.ok(await page.locator('#coachingDateNote').isHidden());
         assert.equal(await page.locator('#bookingDateLabel').textContent(), 'Select a Date');
         assert.match(await page.locator('#selectedTag').textContent(), /60 mins.*299/);
-        assert.ok(!(await page.locator('#selectedTag').textContent()).includes('30 daily'));
+        assert.ok(!(await page.locator('#selectedTag').textContent()).includes('8 sessions'));
         assert.ok(await page.locator('#toStep2Btn').isDisabled());
         assert.ok(await page.locator('#toStep3Btn').isDisabled());
         await page.locator('#dateGrid .date-btn').nth(1).click();
@@ -142,15 +175,15 @@ async function main() {
         const [singleDownload] = await Promise.all([page.waitForEvent('download'), page.locator('#bookingCalendarBtn').click()]);
         const singleCalendar = fs.readFileSync(await singleDownload.path(), 'utf8');
         assert.ok(!singleCalendar.includes('RRULE:'));
-        assert.match(singleCalendar, /DTSTART;TZID=Asia\/Kolkata:20261014T170000/);
-        assert.match(singleCalendar, /DTEND;TZID=Asia\/Kolkata:20261014T180000/);
+        assert.match(singleCalendar, /DTSTART;TZID=Asia\/Kolkata:20261015T170000/);
+        assert.match(singleCalendar, /DTEND;TZID=Asia\/Kolkata:20261015T180000/);
         await page.evaluate(() => closeBooking());
         for (const width of [320, 390, 1440]) {
             await page.setViewportSize({ width, height: 1000 });
             await card.scrollIntoViewIfNeeded();
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflow at ' + width);
             await card.getByRole('link', { name: /Book Coaching/ }).click();
-            await page.locator('#dateGrid [data-date="2026-10-14"]').click();
+            await page.locator('#dateGrid [data-date="2026-10-17"]').click();
             await page.locator('#toStep2Btn').click();
             await page.locator('#timeGrid [data-minutes="1020"]').click();
             await page.locator('#toStep3Btn').click();
@@ -162,17 +195,21 @@ async function main() {
             }), 'Coaching summary labels need a readable gap');
             if (process.env.COACHING_QA_DIR && width === 390) {
                 fs.mkdirSync(process.env.COACHING_QA_DIR, { recursive: true });
-                await page.locator('.modal').screenshot({ path: path.join(process.env.COACHING_QA_DIR, 'coaching-mobile-booking.png') });
+                await page.locator('.modal').screenshot({ path: path.join(process.env.COACHING_QA_DIR, 'coaching-wed-sat-mobile-booking.png') });
             }
             await page.evaluate(() => closeBooking());
             if (process.env.COACHING_QA_DIR && width === 1440) {
-                await page.locator('#sessions .sessions-grid').screenshot({ path: path.join(process.env.COACHING_QA_DIR, 'coaching-session-grid.png') });
+                await page.locator('#themeToggle').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+                await page.mouse.move(0, 0);
+                await card.screenshot({ path: path.join(process.env.COACHING_QA_DIR, 'coaching-wed-sat-card.png'), animations: 'disabled' });
             }
         }
+        assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('yas_bookings')).find(row => row.paymentId === 'pay_HistoricalCoaching01')), historical);
         assert.deepEqual(errors, []);
-        console.log(JSON.stringify({ adjacentCard: true, amountPaise: 199900, dailyMinutes: 20, days: 30,
-            calendarOccurrences: 30, crossTimezoneIST: true, dateChangeClearsTime: true,
-            emailAndReceiptScope: true, legacySessionPreserved: true, responsiveWidths: [320, 390, 1440],
+        console.log(JSON.stringify({ adjacentCard: true, amountPaise: 199900, minutesPerSession: 30, weeks: 4,
+            calendarOccurrences: 8, weekdays: ['Wednesday', 'Saturday'], crossTimezoneIST: true, dateChangeClearsTime: true,
+            emailAndReceiptScope: true, historicalDailyReceiptPreserved: true, legacySessionPreserved: true, responsiveWidths: [320, 390, 1440],
             realPayments: 0, realEmails: 0 }));
     } finally {
         await browser.close();
