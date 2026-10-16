@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>System Design Sheet - HLD, LLD &amp; AI Practice | Yasir Arafat Sharfi</title>
-<meta name="description" content="Paid system design sheet: original HLD/LLD notes plus 12 worked case studies, eight company-preparation tracks, 57 design prompts, and complete PDFs. One-time purchase: INR 49.">
+<title>System Design Sheet 2026 - 30 HLD + 20 LLD Company Designs | Yasir Arafat Sharfi</title>
+<meta name="description" content="Paid system design sheet, 2026 Advanced Edition: 30 HLD and 20 LLD company-specific designs with deep explanations, plus original HLD/LLD notes plus 12 worked case studies, eight company-preparation tracks, 57 design prompts, and complete PDFs. One-time purchase: INR 49.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -93,15 +93,17 @@ h1 span{background:linear-gradient(135deg,var(--pink),var(--accent-l));-webkit-b
     <script defer src="../assets/site-assistant-config.js?v=20260921"></script>
 <script defer src="../assets/site-assistant-core.js?v=20260921"></script>
 <script defer src="../assets/site-assistant.js?v=20260921-workflows"></script>
+<link rel="stylesheet" href="../assets/advanced-sheets.css?v=20261016">
 </head>
 <body class="sheet-page">
 <div class="container">
     <div class="header">
         <a href="../" class="back-link">&larr; Back to Portfolio</a>
-        <span class="prep-edition">THE INTERVIEW LIBRARY / SEPTEMBER 2026</span>
+        <span class="prep-edition">NEW 2026 ADVANCED EDITION / OCTOBER 2026</span>
         <h1><span>System Design Sheet</span></h1>
-        <p class="subtitle">Original HLD and LLD solutions plus 12 new worked case studies, company-preparation tracks, and a downloadable PDF. All included in the same &#8377;49 purchase.</p>
+        <p class="subtitle"><b>New:</b> 30 high-level and 20 low-level designs specific to Google, Amazon, Microsoft, Netflix, Apple, Cisco and more, with estimates, diagrams, deep dives, trade-offs and runnable LLD code. Plus the original HLD/LLD solutions, 12 worked case studies, company-preparation tracks, and a downloadable PDF. All included in the same &#8377;49 purchase.</p>
         <div class="stats-bar">
+            <div class="stat"><div class="n">30 + 20</div><div class="l">New HLD + LLD designs</div></div>
             <div class="stat"><div class="n">57</div><div class="l">Design prompts</div></div>
             <div class="stat"><div class="n">38</div><div class="l">High-level designs</div></div>
             <div class="stat"><div class="n">8</div><div class="l">Low-level designs</div></div>
@@ -124,7 +126,8 @@ h1 span{background:linear-gradient(135deg,var(--pink),var(--accent-l));-webkit-b
         <h3>🔒 Unlock System Design Sheet</h3>
         <p>Get the complete original design notes and the expanded design practice library with one purchase.</p>
         <ul class="paywall-features">
-            <li>20+ problems (HLD + LLD)</li>
+            <li><b>NEW 2026 Advanced Edition:</b> 30 HLD + 20 LLD company-specific designs explained in depth</li>
+            <li>20+ original problems (HLD + LLD)</li>
             <li>ASCII architecture diagrams</li>
             <li>Company-tagged (Google, Microsoft, Amazon...)</li>
             <li>Key decisions & trade-offs</li>
@@ -163,6 +166,9 @@ h1 span{background:linear-gradient(135deg,var(--pink),var(--accent-l));-webkit-b
     <div class="paywall" id="paywallSection">
         <div class="paywall-overlay" id="paywallOverlay" style="display:none"></div>
         <div class="paywall-blur" id="sheetContent">
+<section id="advancedEdition" class="adv" data-advanced-sheet="system-design"><noscript><p>Enable JavaScript to browse the 2026 Advanced Edition.</p></noscript></section>
+<h2 class="original-edition-heading">Original system design sheet<small>The original HLD and LLD notes remain included for quick revision.</small></h2>
+
             <div class="sd-grid">
 
 <!-- HLD 1: URL Shortener -->
@@ -1387,6 +1393,7 @@ for coin in coins:
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/payment-status.js?v=20261016"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -1432,7 +1439,7 @@ function unlockSheet() {
         amount: 4900,
         currency: 'INR',
         name: 'Yasir Arafat Sharfi',
-        description: 'System Design Sheet — 20+ HLD/LLD with Diagrams',
+        description: 'System Design Sheet 2026 — 30 HLD + 20 LLD + Originals',
         image: 'https://avatars.githubusercontent.com/u/268230354?v=4',
         prefill: { email: email },
         theme: { color: '#6366f1' },
@@ -1447,23 +1454,19 @@ function unlockSheet() {
             document.getElementById('sheetContent').classList.remove('paywall-blur');
             document.getElementById('paywallInline').style.display = 'none';
             document.getElementById('downloadArea').style.display = 'block';
-            alert('✅ Sheet unlocked!\n\nYour access code: ' + code + '\n\nSave this code — you can use it on any device/browser to unlock again.\n\nPayment ID: ' + response.razorpay_payment_id);
-            // Auto-trigger PDF download after payment
-            setTimeout(function(){ downloadPDF(); }, 1000);
-            if (typeof emailjs !== 'undefined') {
-                emailjs.send('service_phdrjfp', 'template_k2ysz6k', {
-                    session: 'System Design Sheet Purchased — Access Code: ' + code,
-                    date: new Date().toLocaleDateString(),
-                    time: new Date().toLocaleTimeString(),
-                    name: email,
-                    email: email,
-                    phone: 'N/A',
-                    message: 'Access Code: ' + code + '\nUse this code at: https://yasirgrc08-techie.github.io/sheets/system-design.html?code=' + code,
-                    amount: '₹49',
-                    payment_id: response.razorpay_payment_id,
-                    to_email: 'yasir.grc08@gmail.com'
-                }).catch(() => {});
-            }
+            const link = 'https://yasirgrc08-techie.github.io/sheets/system-design.html?code=' + code;
+            const confirmation = {
+                kind: 'purchase', product: 'System Design Sheet - 2026 Advanced Edition (HLD + LLD)', amount: '₹49', paymentId: response.razorpay_payment_id,
+                email: email, name: email, accessCode: code, accessLink: link,
+                details: [['Includes', '30 HLD + 20 LLD company-specific designs with deep explanations + original sheet']],
+                nextSteps: ['Scroll down: the 2026 Advanced Edition and the original sheet are fully unlocked on this browser.', 'Open the access link (also in your email) to unlock on any other phone, laptop or browser.', 'Tap Download PDF to save a copy. If you opened this inside Instagram, first open the page in Chrome or Safari.'],
+                actions: [{ label: 'Download PDF', onClick: function(){ downloadPDF(); } }],
+                ownerEmail: { session: 'System Design Sheet Purchased — Access Code: ' + code, message: 'Access Code: ' + code + '\nBuyer: ' + email + '\nUse this code at: ' + link },
+                returnLabel: 'Start reading',
+                onClose: function(){ var target = document.getElementById('advancedEdition'); if (target) target.scrollIntoView({ behavior: 'smooth' }); }
+            };
+            if (window.PaymentStatus) window.PaymentStatus.show(confirmation);
+            else alert('Payment successful! Your access code: ' + code + '\nPayment ID: ' + response.razorpay_payment_id + '\nOpen on any device: ' + link);
         },
         modal: { ondismiss: function(){} }
     };
@@ -1488,6 +1491,7 @@ function redeemCode() {
 }
 
 function downloadPDF() {
+    if (window.SheetTools && window.SheetTools.blockInAppDownload()) return;
     const content = document.getElementById('sheetContent');
     // Expand all cards for complete PDF
     content.querySelectorAll('.sd-card').forEach(c => c.classList.add('open'));
@@ -1507,5 +1511,7 @@ function filterType(type) {
     });
 }
 </script>
+<script defer src="../assets/advanced-system-design.js?v=20261016"></script>
+<script defer src="../assets/advanced-sheets.js?v=20261016"></script>
 </body>
 </html>

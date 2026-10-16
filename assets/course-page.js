@@ -171,10 +171,17 @@
             finishCheckout();
             syncAccess();
             setStatus(storageAvailable ? 'Course opened. Keep your payment ID for access support.' : 'Course opened for this visit only because browser storage is unavailable. Download the PDF and keep your payment ID.');
-            if (window.emailjs) {
+            const ownerEmail = { session: course.title + ' purchased', message: 'Course: ' + course.id + '\nBuyer: ' + email + '\nPayment reference: ' + receipt.paymentId };
+            if (window.PaymentStatus) {
+                window.PaymentStatus.show({
+                    kind: 'purchase', product: course.title, amount: '\u20b9' + course.price, paymentId: receipt.paymentId, email, name: email,
+                    nextSteps: ['The full course is now open on this page.', 'Download the course PDF so you keep a copy on any device.', 'Keep your payment ID; reply to the confirmation email if you need access help.'],
+                    ownerEmail, returnLabel: 'Open the course'
+                });
+            } else if (window.emailjs) {
                 try {
                     window.emailjs.init('97FdG6E2hT9AYtA_4');
-                    window.emailjs.send('service_phdrjfp', 'template_k2ysz6k', { session: course.title + ' purchased', date: new Date().toLocaleDateString(), time: new Date().toLocaleTimeString(), name: email, email, phone: 'N/A', message: 'Course: ' + course.id + '\nPayment reference: ' + receipt.paymentId, amount: 'INR 49', payment_id: receipt.paymentId, to_email: 'yasir.grc08@gmail.com' }).catch(() => {});
+                    window.emailjs.send('service_phdrjfp', 'template_k2ysz6k', { ...ownerEmail, date: new Date().toLocaleDateString(), time: new Date().toLocaleTimeString(), name: email, email, phone: 'N/A', amount: 'INR ' + course.price, payment_id: receipt.paymentId, to_email: 'yasir.grc08@gmail.com' }).catch(() => {});
                 } catch {}
             }
         };

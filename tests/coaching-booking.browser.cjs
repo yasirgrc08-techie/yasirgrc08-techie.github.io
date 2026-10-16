@@ -46,7 +46,7 @@ async function main() {
             }
             if (url.includes('email.min.js')) {
                 return route.fulfill({ contentType: 'text/javascript', body: `window.emailjs = {
-                    init() {}, send(service, template, data) { window.sentEmail = data; return Promise.resolve({status: 200}); }
+                    init() {}, send(service, template, data) { window.sentEmail = data; (window.sentEmails = window.sentEmails || []).push(data); return Promise.resolve({status: 200}); }
                 };` });
             }
             const type = route.request().resourceType();
@@ -141,6 +141,21 @@ async function main() {
         assert.equal(saved.ledger.amount, 199900);
         assert.equal(saved.ledger.productId, 'coaching-4-weeks');
         assert.deepEqual(saved.historical, historical);
+        const status = page.locator('#paymentStatus');
+        assert.ok(await status.isVisible());
+        assert.match(await status.textContent(), /Booking confirmed/);
+        assert.match(await status.textContent(), /pay_CoachingTest01/);
+        await page.waitForFunction(() => (window.sentEmails || []).length >= 2);
+        const mails = await page.evaluate(() => sentEmails);
+        const customerMail = mails.find(mail => mail.to_email === 'learner@example.test');
+        assert.ok(customerMail, 'Buyer confirmation email');
+        assert.match(customerMail.session, /^Booking confirmed:/);
+        assert.match(customerMail.message, /pay_CoachingTest01/);
+        assert.equal(customerMail.reply_to, 'yasir.grc08@gmail.com');
+        assert.ok(mails.some(mail => mail.to_email === 'yasir.grc08@gmail.com' && mail.reply_to === 'learner@example.test'), 'Owner notification email');
+        await page.waitForFunction(() => /Confirmation email sent/.test(document.getElementById('psEmail').textContent));
+        await page.locator('#paymentStatus .ps-ok').click();
+        assert.equal(await page.locator('#paymentStatus').count(), 0);
         const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#bookingCalendarBtn').click()]);
         assert.equal(await download.failure(), null);
         const calendar = fs.readFileSync(await download.path(), 'utf8');
@@ -171,6 +186,7 @@ async function main() {
         assert.equal(await page.evaluate(() => checkoutOptions.amount), 29900);
         assert.equal(await page.evaluate(() => checkoutOptions.notes.product_id), 'session');
         await page.evaluate(() => checkoutOptions.handler({ razorpay_payment_id: 'pay_CareerTest01' }));
+        await page.locator('#paymentStatus .ps-ok').click();
         assert.ok(await page.locator('#coachingSuccessNote').isHidden());
         const [singleDownload] = await Promise.all([page.waitForEvent('download'), page.locator('#bookingCalendarBtn').click()]);
         const singleCalendar = fs.readFileSync(await singleDownload.path(), 'utf8');

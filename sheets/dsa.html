@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSA Sheet - Company Prep and 123 Worked Solutions | Yasir Arafat Sharfi</title>
-<meta name="description" content="Paid DSA sheet: 99 original solutions plus 24 new worked Python problems, eight company-preparation tracks, 174 practice questions, and PDF download. One-time purchase: INR 49.">
+<title>DSA Sheet 2026 - 100 Advanced Company Problems + 123 Worked Solutions | Yasir Arafat Sharfi</title>
+<meta name="description" content="Paid DSA sheet, 2026 Advanced Edition: 100 hard company-specific problems with tested Python solutions, plus 99 original solutions plus 24 new worked Python problems, eight company-preparation tracks, 174 practice questions, and PDF download. One-time purchase: INR 49.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -90,15 +90,17 @@ tr:hover{background:var(--bg2)}
     <script defer src="../assets/site-assistant-config.js?v=20260921"></script>
 <script defer src="../assets/site-assistant-core.js?v=20260921"></script>
 <script defer src="../assets/site-assistant.js?v=20260921-workflows"></script>
+<link rel="stylesheet" href="../assets/advanced-sheets.css?v=20261016">
 </head>
 <body class="sheet-page">
 <div class="container">
     <div class="header">
         <a href="../" class="back-link">&larr; Back to Portfolio</a>
-        <span class="prep-edition">THE INTERVIEW LIBRARY / SEPTEMBER 2026</span>
+        <span class="prep-edition">NEW 2026 ADVANCED EDITION / OCTOBER 2026</span>
         <h1><span>DSA Sheet</span></h1>
-        <p class="subtitle">99 original solutions plus 24 new worked Python problems, company-preparation tracks, and a downloadable PDF. All included in the same &#8377;49 purchase.</p>
+        <p class="subtitle"><b>New:</b> 100 hard, company-specific problems (Google, Amazon, Microsoft, Meta and more) with key insights, step-by-step approaches and tested Python solutions. Plus 99 original solutions, 24 worked Python problems, company-preparation tracks, and a downloadable PDF. All included in the same &#8377;49 purchase.</p>
         <div class="stats-bar">
+            <div class="stat"><div class="n">100</div><div class="l">Advanced 2026 problems</div></div>
             <div class="stat"><div class="n">174</div><div class="l">Practice questions</div></div>
             <div class="stat"><div class="n">18</div><div class="l">Core patterns</div></div>
             <div class="stat"><div class="n">99</div><div class="l">Original paid notes</div></div>
@@ -129,6 +131,7 @@ tr:hover{background:var(--bg2)}
         <h3>🔒 Unlock Full DSA Sheet</h3>
         <p>Get the complete original solution sheet and the expanded practice library with one purchase.</p>
         <ul class="paywall-features">
+            <li><b>NEW 2026 Advanced Edition:</b> 100 hard company-specific problems with tested solutions, complexity and follow-ups</li>
             <li>99 curated problems across 15+ topics</li>
             <li>Company-tagged (Google, Microsoft, Amazon, Meta...)</li>
             <li>Detailed solutions with time/space complexity</li>
@@ -169,9 +172,12 @@ tr:hover{background:var(--bg2)}
     <div class="paywall" id="paywallSection">
         <div class="paywall-overlay" id="paywallOverlay" style="display:none"></div>
         <div class="paywall-blur" id="sheetContent">
+<section id="advancedEdition" class="adv" data-advanced-sheet="dsa"><noscript><p>Enable JavaScript to browse the 2026 Advanced Edition.</p></noscript></section>
+<h2 class="original-edition-heading">Original DSA sheet: foundations<small>The original 99 problems remain included as warm-up and revision material.</small></h2>
+
 
 <!-- ===== ARRAYS & STRINGS ===== -->
-<div class="section-header">ðŸ“¦ Arrays &amp; Strings <span class="section-count">(15 problems)</span></div>
+<div class="section-header">📦 Arrays &amp; Strings <span class="section-count">(15 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Amazon,Microsoft"><td>1</td><td>Two Sum</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Hash Map</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Store each number's complement in a hash map. For each number, check if its complement exists.
 
@@ -201,7 +207,7 @@ def containsDuplicate(nums):
     return len(nums) != len(set(nums))
 
 Time: O(n), Space: O(n)</div></td></tr>
-<tr data-co="Google,Microsoft"><td>4</td><td>Product of Array Except Self</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Prefix Sum</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two passes â€” build left products, then multiply by right products. No division needed.
+<tr data-co="Google,Microsoft"><td>4</td><td>Product of Array Except Self</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Prefix Sum</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two passes — build left products, then multiply by right products. No division needed.
 
 def productExceptSelf(nums):
     n = len(nums)
@@ -217,7 +223,7 @@ def productExceptSelf(nums):
     return res
 
 Time: O(n), Space: O(1) extra</div></td></tr>
-<tr data-co="Amazon,Meta,Google"><td>5</td><td>Maximum Subarray (Kadane's)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">DP / Greedy</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Kadane's â€” extend current subarray or start fresh. Keep running sum, reset if it drops below current element.
+<tr data-co="Amazon,Meta,Google"><td>5</td><td>Maximum Subarray (Kadane's)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">DP / Greedy</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Kadane's — extend current subarray or start fresh. Keep running sum, reset if it drops below current element.
 
 def maxSubArray(nums):
     max_sum = cur = nums[0]
@@ -246,7 +252,7 @@ def threeSum(nums):
     return res
 
 Time: O(nu00b2), Space: O(1)</div></td></tr>
-<tr data-co="Google,Meta"><td>7</td><td>Container With Most Water</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Two Pointers</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two pointers at both ends. Area = min(heights) * width. Move the shorter pointer inward â€” it limits the height.
+<tr data-co="Google,Meta"><td>7</td><td>Container With Most Water</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Two Pointers</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two pointers at both ends. Area = min(heights) * width. Move the shorter pointer inward — it limits the height.
 
 def maxArea(height):
     l, r = 0, len(height) - 1
@@ -271,7 +277,7 @@ def merge(intervals):
     return res
 
 Time: O(n log n), Space: O(n)</div></td></tr>
-<tr data-co="Google,Amazon,Meta"><td>9</td><td>Longest Substring Without Repeating Characters</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Sliding Window</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Sliding window â€” expand right, if duplicate shrink left. Track max window size.
+<tr data-co="Google,Amazon,Meta"><td>9</td><td>Longest Substring Without Repeating Characters</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Sliding Window</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Sliding window — expand right, if duplicate shrink left. Track max window size.
 
 def lengthOfLongestSubstring(s):
     seen = set()
@@ -295,7 +301,7 @@ def isAnagram(s, t):
         if count[c] < 0: return False
     return True
 
-Time: O(n), Space: O(1) â€” at most 26 letters</div></td></tr>
+Time: O(n), Space: O(1) — at most 26 letters</div></td></tr>
 <tr data-co="Google,Amazon,Meta"><td>11</td><td>Group Anagrams</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Hash Map</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Anagrams produce the same sorted string. Use sorted word as dictionary key to group.
 
 def groupAnagrams(strs):
@@ -374,7 +380,7 @@ Time: O(n), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== LINKED LISTS ===== -->
-<div class="section-header">ðŸ”— Linked Lists <span class="section-count">(6 problems)</span></div>
+<div class="section-header">🔗 Linked Lists <span class="section-count">(6 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Microsoft,Amazon"><td>16</td><td>Reverse Linked List</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Iterative</span></td><td><span class="co-tag co-microsoft">Microsoft</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Walk through list. At each node, point next to previous. Track prev, curr, nxt.
 
@@ -487,7 +493,7 @@ Time: O(1) get/put, Space: O(capacity)</div></td></tr>
 </table>
 
 <!-- ===== STACKS & QUEUES ===== -->
-<div class="section-header">ðŸ“š Stacks &amp; Queues <span class="section-count">(4 problems)</span></div>
+<div class="section-header">📚 Stacks &amp; Queues <span class="section-count">(4 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Microsoft"><td>22</td><td>Valid Parentheses</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Stack</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Push open brackets onto stack. For closing, check if top matches. Stack must be empty at end.
 
@@ -504,7 +510,7 @@ def isValid(s):
     return len(stack) == 0
 
 Time: O(n), Space: O(n)</div></td></tr>
-<tr data-co="Google,Amazon"><td>23</td><td>Min Stack</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Design</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two stacks â€” main + min stack. Min stack always holds current minimum at each level.
+<tr data-co="Google,Amazon"><td>23</td><td>Min Stack</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Design</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Two stacks — main + min stack. Min stack always holds current minimum at each level.
 
 class MinStack:
     def __init__(self):
@@ -557,9 +563,9 @@ Time: O(n), Space: O(n)</div></td></tr>
 </table>
 
 <!-- ===== BINARY SEARCH ===== -->
-<div class="section-header">ðŸ” Binary Search <span class="section-count">(4 problems)</span></div>
+<div class="section-header">🔍 Binary Search <span class="section-count">(4 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
-<tr data-co="Google,Microsoft,Amazon"><td>26</td><td>Binary Search</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Binary Search</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Compare middle element with target. Smaller â†’ search right. Larger â†’ search left.
+<tr data-co="Google,Microsoft,Amazon"><td>26</td><td>Binary Search</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Binary Search</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Compare middle element with target. Smaller → search right. Larger → search left.
 
 def search(nums, target):
     l, r = 0, len(nums) - 1
@@ -598,7 +604,7 @@ def findMin(nums):
     return nums[l]
 
 Time: O(log n), Space: O(1)</div></td></tr>
-<tr data-co="Google,Meta"><td>29</td><td>Median of Two Sorted Arrays</td><td><span class="diff d-hard">Hard</span></td><td><span class="topic-tag">Binary Search</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Binary search on smaller array to find correct partition. All left elements must be â‰¤ all right.
+<tr data-co="Google,Meta"><td>29</td><td>Median of Two Sorted Arrays</td><td><span class="diff d-hard">Hard</span></td><td><span class="topic-tag">Binary Search</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Binary search on smaller array to find correct partition. All left elements must be ≤ all right.
 
 def findMedianSortedArrays(A, B):
     if len(A) > len(B): A, B = B, A
@@ -621,7 +627,7 @@ Time: O(log(min(m,n))), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== TREES & BST ===== -->
-<div class="section-header">ðŸŒ² Trees &amp; BST <span class="section-count">(6 problems)</span></div>
+<div class="section-header">🌲 Trees &amp; BST <span class="section-count">(6 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Microsoft,Amazon"><td>30</td><td>Invert Binary Tree</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">DFS</span></td><td><span class="co-tag co-microsoft">Microsoft</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Recursively swap left and right children of every node.
 
@@ -708,7 +714,7 @@ Time: O(n), Space: O(n)</div></td></tr>
 </table>
 
 <!-- ===== GRAPHS ===== -->
-<div class="section-header">ðŸ•¸ï¸ Graphs <span class="section-count">(5 problems)</span></div>
+<div class="section-header">🕸️ Graphs <span class="section-count">(5 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Microsoft"><td>36</td><td>Number of Islands</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">BFS/DFS</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-microsoft">Microsoft</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Scan for '1'. When found, DFS to mark all connected '1's as visited. Count DFS starts.
 
@@ -727,7 +733,7 @@ def numIslands(grid):
     return count
 
 Time: O(m*n), Space: O(m*n) recursion</div></td></tr>
-<tr data-co="Google,Meta"><td>37</td><td>Clone Graph</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">BFS + HashMap</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: BFS with HashMap {original node â†’ clone}. Create clones, then wire up neighbors.
+<tr data-co="Google,Meta"><td>37</td><td>Clone Graph</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">BFS + HashMap</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: BFS with HashMap {original node → clone}. Create clones, then wire up neighbors.
 
 def cloneGraph(node):
     if not node: return None
@@ -804,9 +810,9 @@ Time: O(E log V), Space: O(V + E)</div></td></tr>
 </table>
 
 <!-- ===== DYNAMIC PROGRAMMING ===== -->
-<div class="section-header">ðŸ§© Dynamic Programming <span class="section-count">(10 problems)</span></div>
+<div class="section-header">🧩 Dynamic Programming <span class="section-count">(10 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
-<tr data-co="Google,Amazon,Microsoft"><td>41</td><td>Climbing Stairs</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">1D DP</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Fibonacci â€” ways(n) = ways(n-1) + ways(n-2). Reach step n from n-1 or n-2.
+<tr data-co="Google,Amazon,Microsoft"><td>41</td><td>Climbing Stairs</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">1D DP</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Fibonacci — ways(n) = ways(n-1) + ways(n-2). Reach step n from n-1 or n-2.
 
 def climbStairs(n):
     a, b = 1, 1
@@ -903,7 +909,7 @@ def lastStoneWeightII(stones):
     return total - 2 * max(dp)
 
 Time: O(n * sum/2), Space: O(sum/2)</div></td></tr>
-<tr data-co="Google"><td>49</td><td>Burst Balloons</td><td><span class="diff d-hard">Hard</span></td><td><span class="topic-tag">Interval DP</span></td><td><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Think reverse â€” which balloon to burst LAST in range? dp[l][r] = max coins in (l,r).
+<tr data-co="Google"><td>49</td><td>Burst Balloons</td><td><span class="diff d-hard">Hard</span></td><td><span class="topic-tag">Interval DP</span></td><td><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Think reverse — which balloon to burst LAST in range? dp[l][r] = max coins in (l,r).
 
 def maxCoins(nums):
     nums = [1] + nums + [1]
@@ -942,9 +948,9 @@ Time: O(m*n), Space: O(m*n)</div></td></tr>
 </table>
 
 <!-- ===== HEAPS ===== -->
-<div class="section-header">â›°ï¸ Heaps &amp; Priority Queues <span class="section-count">(3 problems)</span></div>
+<div class="section-header">⛰️ Heaps &amp; Priority Queues <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
-<tr data-co="Amazon,Google"><td>51</td><td>Top K Frequent Elements</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Heap / Bucket Sort</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Count frequencies. Bucket sort â€” index=frequency, value=list of nums. Scan from highest.
+<tr data-co="Amazon,Google"><td>51</td><td>Top K Frequent Elements</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Heap / Bucket Sort</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Count frequencies. Bucket sort — index=frequency, value=list of nums. Scan from highest.
 
 def topKFrequent(nums, k):
     count = {}
@@ -980,7 +986,7 @@ class MedianFinder:
         return (-self.lo[0] + self.hi[0]) / 2
 
 Time: O(log n) add, O(1) find</div></td></tr>
-<tr data-co="Meta,Google"><td>53</td><td>Kth Largest Element</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Quick Select / Heap</span></td><td><span class="co-tag co-meta">Meta</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: QuickSelect â€” partition, if pivot at k done, else recurse on correct side. Avg O(n).
+<tr data-co="Meta,Google"><td>53</td><td>Kth Largest Element</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Quick Select / Heap</span></td><td><span class="co-tag co-meta">Meta</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: QuickSelect — partition, if pivot at k done, else recurse on correct side. Avg O(n).
 
 def findKthLargest(nums, k):
     k = len(nums) - k
@@ -1000,7 +1006,7 @@ Time: O(n) avg, O(nu00b2) worst, Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== TRIES ===== -->
-<div class="section-header">ðŸ”¤ Tries <span class="section-count">(2 problems)</span></div>
+<div class="section-header">🔤 Tries <span class="section-count">(2 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Microsoft"><td>54</td><td>Implement Trie (Prefix Tree)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Design</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Tree of nodes, each with children dict + isEnd flag. Insert creates path, search follows it.
 
@@ -1063,7 +1069,7 @@ Time: O(m*n*4^L), Space: O(word chars)</div></td></tr>
 </table>
 
 <!-- ===== GREEDY ===== -->
-<div class="section-header">ðŸŽ¯ Greedy <span class="section-count">(2 problems)</span></div>
+<div class="section-header">🎯 Greedy <span class="section-count">(2 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Google"><td>56</td><td>Jump Game</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Greedy</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Track farthest reachable index. If current index exceeds farthest, you're stuck.
 
@@ -1089,7 +1095,7 @@ Time: O(n), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== BACKTRACKING ===== -->
-<div class="section-header">ðŸ”™ Backtracking <span class="section-count">(3 problems)</span></div>
+<div class="section-header">🔙 Backtracking <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Amazon,Microsoft"><td>58</td><td>Subsets</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Backtracking</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: For each element, include or exclude. Backtrack: add, recurse, remove.
 
@@ -1146,9 +1152,9 @@ Time: O(n!), Space: O(nu00b2)</div></td></tr>
 </table>
 
 <!-- ===== BIT MANIPULATION ===== -->
-<div class="section-header">âš¡ Bit Manipulation <span class="section-count">(3 problems)</span></div>
+<div class="section-header">⚡ Bit Manipulation <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
-<tr data-co="Google,Amazon"><td>61</td><td>Single Number (XOR)</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">XOR</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: XOR cancels pairs (a^a=0, a^0=a). XOR all elements â€” result is the unique number.
+<tr data-co="Google,Amazon"><td>61</td><td>Single Number (XOR)</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">XOR</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: XOR cancels pairs (a^a=0, a^0=a). XOR all elements — result is the unique number.
 
 def singleNumber(nums):
     res = 0
@@ -1179,7 +1185,7 @@ Time: O(32) = O(1), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== MATH & GEOMETRY ===== -->
-<div class="section-header">ðŸ“ Math &amp; Geometry <span class="section-count">(3 problems)</span></div>
+<div class="section-header">📐 Math &amp; Geometry <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Microsoft"><td>64</td><td>Rotate Image (Matrix)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Matrix</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Transpose matrix (swap rows/cols), then reverse each row. Rotates 90u00b0 clockwise.
 
@@ -1212,7 +1218,7 @@ def spiralOrder(matrix):
     return res
 
 Time: O(m*n), Space: O(1)</div></td></tr>
-<tr data-co="Google,Meta,Amazon"><td>66</td><td>Pow(x, n)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Fast Exponentiation</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Binary exponentiation â€” if n even: x^n = (xu00b2)^(n/2). If odd: x * x^(n-1). Handle negative n.
+<tr data-co="Google,Meta,Amazon"><td>66</td><td>Pow(x, n)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Fast Exponentiation</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Binary exponentiation — if n even: x^n = (xu00b2)^(n/2). If odd: x * x^(n-1). Handle negative n.
 
 def myPow(x, n):
     if n < 0: x, n = 1/x, -n
@@ -1227,9 +1233,9 @@ Time: O(log n), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== INTERVALS ===== -->
-<div class="section-header">ðŸ“… Intervals <span class="section-count">(3 problems)</span></div>
+<div class="section-header">📅 Intervals <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
-<tr data-co="Amazon,Google"><td>67</td><td>Insert Interval</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Intervals</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Three phases â€” add intervals before new, merge overlapping with new, add rest after.
+<tr data-co="Amazon,Google"><td>67</td><td>Insert Interval</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Intervals</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Three phases — add intervals before new, merge overlapping with new, add rest after.
 
 def insert(intervals, new):
     res = []
@@ -1273,7 +1279,7 @@ Time: O(n log n), Space: O(1)</div></td></tr>
 </table>
 
 <!-- ===== SLIDING WINDOW ===== -->
-<div class="section-header">ðŸªŸ Sliding Window <span class="section-count">(4 problems)</span></div>
+<div class="section-header">🪟 Sliding Window <span class="section-count">(4 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Google,Microsoft"><td>70</td><td>Maximum Average Subarray I (LC #643)</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">Fixed Window</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Fixed window of size k. Add right element, subtract left. Track max sum, return max/k.
 
@@ -1332,7 +1338,7 @@ Time: O(n), Space: O(k)</div></td></tr>
 </table>
 
 <!-- ===== UNION FIND ===== -->
-<div class="section-header">ðŸ”— Union Find <span class="section-count">(3 problems)</span></div>
+<div class="section-header">🔗 Union Find <span class="section-count">(3 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Amazon"><td>74</td><td>Number of Connected Components</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Union Find</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Union-Find with path compression + rank. Start with n components, decrement on each union.
 
@@ -1393,7 +1399,7 @@ Time: O(n * u03b1(n)), Space: O(n)</div></td></tr>
 </table>
 
 <!-- ===== ADVANCED TREES ===== -->
-<div class="section-header">ðŸŒ³ Advanced Trees <span class="section-count">(7 problems)</span></div>
+<div class="section-header">🌳 Advanced Trees <span class="section-count">(7 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Meta"><td>77</td><td>Diameter of Binary Tree</td><td><span class="diff d-easy">Easy</span></td><td><span class="topic-tag">DFS</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: At each node, diameter = left_height + right_height. Track global max. Return height up.
 
@@ -1498,7 +1504,7 @@ Time: O(n), Space: O(h)</div></td></tr>
 </table>
 
 <!-- ===== ADVANCED GRAPHS ===== -->
-<div class="section-header">ðŸ—ºï¸ Advanced Graphs <span class="section-count">(5 problems)</span></div>
+<div class="section-header">🗺️ Advanced Graphs <span class="section-count">(5 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Google,Amazon"><td>84</td><td>Pacific Atlantic Water Flow</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Multi-source BFS</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-amazon">Amazon</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: DFS/BFS from ocean borders inward (reverse flow). Find cells reachable from BOTH oceans.
 
@@ -1601,7 +1607,7 @@ Time: O(C), Space: O(C)</div></td></tr>
 </table>
 
 <!-- ===== ADVANCED DP ===== -->
-<div class="section-header">ðŸŽ² Advanced DP <span class="section-count">(7 problems)</span></div>
+<div class="section-header">🎲 Advanced DP <span class="section-count">(7 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Google"><td>89</td><td>Decode Ways</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">1D DP</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span><span class="co-tag co-meta">Meta</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: dp[i] = ways to decode. Single digit (1-9): add dp[i-1]. Two digits (10-26): add dp[i-2].
 
@@ -1702,7 +1708,7 @@ Time: O(cu00b3), Space: O(cu00b2)</div></td></tr>
 </table>
 
 <!-- ===== DESIGN ===== -->
-<div class="section-header">ðŸ—ï¸ Design Problems <span class="section-count">(4 problems)</span></div>
+<div class="section-header">🏗️ Design Problems <span class="section-count">(4 problems)</span></div>
 <table><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Pattern</th><th>Companies</th><th>Solution</th></tr>
 <tr data-co="Amazon,Google,Microsoft"><td>96</td><td>Design Twitter</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">OOP + Heap</span></td><td><span class="co-tag co-amazon">Amazon</span><span class="co-tag co-google">Google</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: HashMap for follows + tweets. News feed = merge latest from each followee using max-heap.
 
@@ -1737,7 +1743,7 @@ class Twitter:
         return res
 
 Time: O(F * log F) for feed (F=followees), Space: O(tweets)</div></td></tr>
-<tr data-co="Google,Microsoft"><td>97</td><td>Design Add and Search Words (Trie)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Trie + DFS</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Trie for insert. Search uses DFS â€” for '.', try all 26 children. Regular chars follow match.
+<tr data-co="Google,Microsoft"><td>97</td><td>Design Add and Search Words (Trie)</td><td><span class="diff d-med">Medium</span></td><td><span class="topic-tag">Trie + DFS</span></td><td><span class="co-tag co-google">Google</span><span class="co-tag co-microsoft">Microsoft</span></td><td><span class="solution-toggle" onclick="toggleSol(this)">Show</span><div class="solution-box">IDEA: Trie for insert. Search uses DFS — for '.', try all 26 children. Regular chars follow match.
 
 class WordDictionary:
     def __init__(self): self.root = {}
@@ -1815,6 +1821,7 @@ Time: O(1) avg, O(n/k) worst</div></td></tr>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/payment-status.js?v=20261016"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -1861,7 +1868,7 @@ function unlockSheet() {
         amount: 4900,
         currency: 'INR',
         name: 'Yasir Arafat Sharfi',
-        description: 'DSA Sheet — Top 99 Problems with Solutions',
+        description: 'DSA Sheet 2026 — 100 Advanced + 99 Original Problems',
         image: 'https://avatars.githubusercontent.com/u/268230354?v=4',
         prefill: { email: email },
         theme: { color: '#6366f1' },
@@ -1876,24 +1883,19 @@ function unlockSheet() {
             document.getElementById('sheetContent').classList.remove('paywall-blur');
             document.getElementById('paywallInline').style.display = 'none';
             document.getElementById('downloadArea').style.display = 'block';
-            alert('✅ Sheet unlocked!\n\nYour access code: ' + code + '\n\nSave this code — you can use it on any device/browser to unlock again.\n\nPayment ID: ' + response.razorpay_payment_id);
-            // Auto-trigger PDF download after payment
-            setTimeout(function(){ downloadPDF(); }, 1000);
-            // Email code to customer + owner
-            if (typeof emailjs !== 'undefined') {
-                emailjs.send('service_phdrjfp', 'template_k2ysz6k', {
-                    session: 'DSA Sheet Purchased — Access Code: ' + code,
-                    date: new Date().toLocaleDateString(),
-                    time: new Date().toLocaleTimeString(),
-                    name: email,
-                    email: email,
-                    phone: 'N/A',
-                    message: 'Access Code: ' + code + '\nUse this code at: https://yasirgrc08-techie.github.io/sheets/dsa.html?code=' + code,
-                    amount: '₹49',
-                    payment_id: response.razorpay_payment_id,
-                    to_email: 'yasir.grc08@gmail.com'
-                }).catch(() => {});
-            }
+            const link = 'https://yasirgrc08-techie.github.io/sheets/dsa.html?code=' + code;
+            const confirmation = {
+                kind: 'purchase', product: 'DSA Sheet - 2026 Advanced Edition', amount: '₹49', paymentId: response.razorpay_payment_id,
+                email: email, name: email, accessCode: code, accessLink: link,
+                details: [['Includes', '100 advanced company-specific problems with tested Python solutions + original sheet']],
+                nextSteps: ['Scroll down: the 2026 Advanced Edition and the original sheet are fully unlocked on this browser.', 'Open the access link (also in your email) to unlock on any other phone, laptop or browser.', 'Tap Download PDF to save a copy. If you opened this inside Instagram, first open the page in Chrome or Safari.'],
+                actions: [{ label: 'Download PDF', onClick: function(){ downloadPDF(); } }],
+                ownerEmail: { session: 'DSA Sheet Purchased — Access Code: ' + code, message: 'Access Code: ' + code + '\nBuyer: ' + email + '\nUse this code at: ' + link },
+                returnLabel: 'Start reading',
+                onClose: function(){ var target = document.getElementById('advancedEdition'); if (target) target.scrollIntoView({ behavior: 'smooth' }); }
+            };
+            if (window.PaymentStatus) window.PaymentStatus.show(confirmation);
+            else alert('Payment successful! Your access code: ' + code + '\nPayment ID: ' + response.razorpay_payment_id + '\nOpen on any device: ' + link);
         },
         modal: { ondismiss: function(){} }
     };
@@ -1925,6 +1927,7 @@ function toggleSol(el) {
 }
 
 function downloadPDF() {
+    if (window.SheetTools && window.SheetTools.blockInAppDownload()) return;
     const btn = document.getElementById('downloadPdfBtn');
     // Expand all solutions for complete PDF
     const content = document.getElementById('sheetContent');
@@ -1946,5 +1949,7 @@ function filterCo(company) {
     });
 }
 </script>
+<script defer src="../assets/advanced-dsa.js?v=20261016"></script>
+<script defer src="../assets/advanced-sheets.js?v=20261016"></script>
 </body>
 </html>

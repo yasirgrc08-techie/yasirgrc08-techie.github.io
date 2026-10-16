@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Behavioral Interview Prep — STAR Stories + Amazon LPs | Yasir Arafat Sharfi</title>
-<meta name="description" content="50+ behavioral interview questions with STAR frameworks, Amazon Leadership Principles guide, company-tagged for FAANG.">
+<title>Behavioral Interview Prep 2026 — 40 Company-Specific Questions + STAR | Yasir Arafat Sharfi</title>
+<meta name="description" content="2026 Advanced Edition: 40 company-specific behavioral questions with model STAR answers, plus 50+ behavioral interview questions with STAR frameworks, Amazon Leadership Principles guide, company-tagged for FAANG.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -75,14 +75,16 @@ h1 span{background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-back
     <script defer src="../assets/site-assistant-config.js?v=20260921"></script>
 <script defer src="../assets/site-assistant-core.js?v=20260921"></script>
 <script defer src="../assets/site-assistant.js?v=20260921-workflows"></script>
+<link rel="stylesheet" href="../assets/advanced-sheets.css?v=20261016">
 </head>
-<body>
+<body class="sheet-page">
 <div class="container">
     <div class="header">
         <a href="../" class="back-link">&larr; Back to Portfolio</a>
         <h1>🗣️ <span>Behavioral Interview Prep</span></h1>
-        <p class="subtitle">STAR stories, Amazon Leadership Principles, and 50+ questions with frameworks. The round most people underestimate.</p>
+        <p class="subtitle"><b>New 2026 Advanced Edition:</b> 40 bar-raiser questions for Amazon, Google, Microsoft, Meta, Netflix, Apple, Cisco and AI-era roles, with model STAR answers. Plus STAR stories, Amazon Leadership Principles, and 50+ questions with frameworks. The round most people underestimate.</p>
         <div class="stats-bar">
+            <div class="stat"><div class="n">40</div><div class="l">New company questions</div></div>
             <div class="stat"><div class="n">50+</div><div class="l">Questions</div></div>
             <div class="stat"><div class="n">STAR</div><div class="l">Framework</div></div>
             <div class="stat"><div class="n">16</div><div class="l">Amazon LPs</div></div>
@@ -105,6 +107,7 @@ h1 span{background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-back
                 <h3>🔒 Unlock Behavioral Prep Pack</h3>
                 <p>Master the round that most strong coders fail. STAR frameworks, Amazon LPs, and sample answers.</p>
                 <ul class="paywall-features">
+                    <li><b>NEW 2026 Advanced Edition:</b> 40 company-specific questions with model STAR answers and follow-ups</li>
                     <li>50+ behavioral questions with frameworks</li>
                     <li>STAR story templates for every theme</li>
                     <li>All 16 Amazon Leadership Principles explained</li>
@@ -127,6 +130,9 @@ h1 span{background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-back
             </div>
         </div>
         <div class="paywall-blur" id="sheetContent">
+<section id="advancedEdition" class="adv" data-advanced-sheet="behavioral"><noscript><p>Enable JavaScript to browse the 2026 Advanced Edition.</p></noscript></section>
+<h2 class="original-edition-heading">Original behavioral guide<small>The original STAR stories and Amazon Leadership Principles guide remain included.</small></h2>
+
 
 
 <!-- STAR FRAMEWORK -->
@@ -370,6 +376,7 @@ h1 span{background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-back
     </div>
 </div>
 
+<script src="../assets/payment-status.js?v=20261016"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -413,7 +420,7 @@ function unlockSheet() {
         amount: 2900,
         currency: 'INR',
         name: 'Yasir Arafat Sharfi',
-        description: 'Behavioral Interview Prep — 50+ Questions',
+        description: 'Behavioral Prep 2026 — 40 Company Questions + 50 Originals',
         image: 'https://avatars.githubusercontent.com/u/268230354?v=4',
         prefill: { email: email },
         theme: { color: '#6366f1' },
@@ -426,21 +433,19 @@ function unlockSheet() {
             localStorage.setItem(CODE_KEY, code);
             document.getElementById('paywallOverlay').style.display = 'none';
             document.getElementById('sheetContent').classList.remove('paywall-blur');
-            alert('✅ Sheet unlocked!\n\nYour access code: ' + code + '\n\nSave this code — you can use it on any device/browser to unlock again.\n\nPayment ID: ' + response.razorpay_payment_id);
-            if (typeof emailjs !== 'undefined') {
-                emailjs.send('service_phdrjfp', 'template_k2ysz6k', {
-                    session: 'Behavioral Prep Purchased — Access Code: ' + code,
-                    date: new Date().toLocaleDateString(),
-                    time: new Date().toLocaleTimeString(),
-                    name: email,
-                    email: email,
-                    phone: 'N/A',
-                    message: 'Access Code: ' + code + '\nUse this code at: https://yasirgrc08-techie.github.io/sheets/behavioral.html?code=' + code,
-                    amount: '₹29',
-                    payment_id: response.razorpay_payment_id,
-                    to_email: 'yasir.grc08@gmail.com'
-                }).catch(() => {});
-            }
+            const link = 'https://yasirgrc08-techie.github.io/sheets/behavioral.html?code=' + code;
+            const confirmation = {
+                kind: 'purchase', product: 'Behavioral Prep - 2026 Advanced Edition', amount: '₹29', paymentId: response.razorpay_payment_id,
+                email: email, name: email, accessCode: code, accessLink: link,
+                details: [['Includes', '40 company-specific questions with STAR model answers + original guide']],
+                nextSteps: ['Scroll down: the 2026 Advanced Edition and the original sheet are fully unlocked on this browser.', 'Open the access link (also in your email) to unlock on any other phone, laptop or browser.'],
+                actions: [],
+                ownerEmail: { session: 'Behavioral Prep Purchased — Access Code: ' + code, message: 'Access Code: ' + code + '\nBuyer: ' + email + '\nUse this code at: ' + link },
+                returnLabel: 'Start reading',
+                onClose: function(){ var target = document.getElementById('advancedEdition'); if (target) target.scrollIntoView({ behavior: 'smooth' }); }
+            };
+            if (window.PaymentStatus) window.PaymentStatus.show(confirmation);
+            else alert('Payment successful! Your access code: ' + code + '\nPayment ID: ' + response.razorpay_payment_id + '\nOpen on any device: ' + link);
         },
         modal: { ondismiss: function(){} }
     };
@@ -474,5 +479,7 @@ function filterTheme(theme) {
     });
 }
 </script>
+<script defer src="../assets/advanced-behavioral.js?v=20261016"></script>
+<script defer src="../assets/advanced-sheets.js?v=20261016"></script>
 </body>
 </html>

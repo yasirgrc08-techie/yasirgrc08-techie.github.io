@@ -372,6 +372,19 @@ try { storage = window.localStorage; } catch {}
 const checkoutConfig = window.CV_STUDIO_CONFIG || {};
 const purchaseRecorded = (receipt, details) => {
     window.CvBilling.recordDigitalPurchase(receipt, details, storage);
+    const product = window.CvBilling.products[receipt.product];
+    if (window.PaymentStatus && product && details?.email) {
+        const review = receipt.product === 'cv-readiness-v1';
+        window.PaymentStatus.show({
+            kind: 'purchase', product: product.title, amount: '\u20b9' + receipt.amount / 100, paymentId: receipt.paymentId, email: details.email, name: details.email,
+            nextSteps: review
+                ? ['Your readiness report for this CV is unlocked on this browser.', 'Download the report PDF so you keep a copy.', 'Reply to the confirmation email with your payment ID if you need help.']
+                : ['All CV templates and exports are unlocked on this browser.', 'Export your CV as PDF or DOCX now and keep the files.', 'Reply to the confirmation email with your payment ID if you need help.'],
+            ownerEmail: { session: product.title + ' purchased', message: 'Digital product: ' + receipt.product + '. Buyer: ' + details.email + '. No appointment or calendar booking. Payment reference: ' + receipt.paymentId },
+            returnLabel: 'Back to CV Studio'
+        });
+        return Promise.resolve();
+    }
     return window.CvBilling.notifyDigitalPurchase(receipt, details, checkoutConfig);
 };
 billing = checkoutConfig.checkoutMode === 'razorpay'

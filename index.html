@@ -1739,7 +1739,7 @@
                 <div style="text-align:center;">
                     <div class="success-check">&#9989;</div>
                     <h3 style="margin-bottom:.5rem;">Booking Confirmed!</h3>
-                    <p style="color:var(--text-2);margin-bottom:1rem;">A confirmation has been sent to <strong>yasir.grc08@gmail.com</strong>.</p>
+                    <p style="color:var(--text-2);margin-bottom:1rem;">A confirmation email has been sent to <strong id="successEmail">your email</strong>.</p>
                     <div class="booking-summary" id="successSummary"></div>
                     <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;">
                         <button class="modal-btn-primary" id="bookingCalendarBtn" style="width:auto;padding:10px 20px;border-radius:10px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:var(--sans);" onclick="downloadICS()">&#128197; Add to Calendar (.ics)</button>
@@ -1786,6 +1786,7 @@
 
 <!-- Razorpay Checkout Script -->
 <script src="assets/coaching-booking.js?v=20261015-weekly"></script>
+<script src="assets/payment-status.js?v=20261016"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <!-- EmailJS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -2405,14 +2406,30 @@
         }
         goStep(4);
 
-        // Send email notification via EmailJS
-        sendEmailNotification(paymentId);
+        const successEmail = document.getElementById('successEmail');
+        if (successEmail) successEmail.textContent = booking.userEmail;
+        // Persistent confirmation screen + buyer and owner emails
+        if (window.PaymentStatus) {
+            window.PaymentStatus.show({
+                kind: 'booking', product: plan ? booking.name + ' (8 sessions over 4 weeks)' : booking.name,
+                amount: '₹' + booking.price, paymentId: paymentId, email: booking.userEmail, name: booking.userName, phone: booking.userPhone,
+                duration: plan ? '8 sessions over 4 weeks, 30 minutes each' : (booking.duration ? booking.duration + ' mins' : ''),
+                details: plan ? [['Schedule', plan.time + ' IST every Wednesday and Saturday'], ['Dates', plan.dateRange]]
+                    : [['Date', booking.date], ['Time', booking.time], ['Duration', booking.duration ? booking.duration + ' minutes' : '']],
+                nextSteps: ['Add the session to your calendar with the Add to calendar button.', 'Yasir will email you the meeting link before the session.', 'Need to reschedule? Reply to your confirmation email with the payment ID.'],
+                actions: [{ label: 'Add to calendar', onClick: function() { downloadICS(); } }],
+                ownerEmail: bookingOwnerParams(paymentId),
+                returnLabel: 'View booking details'
+            });
+        } else {
+            sendEmailNotification(paymentId);
+        }
     }
 
-    function sendEmailNotification(paymentId) {
+    function bookingOwnerParams(paymentId) {
         const feedbackLink = generateFeedbackLink(booking.name);
         const plan = booking.type === 'coaching' ? MonthlyCoaching.schedule(booking) : null;
-        const templateParams = {
+        return {
             session: booking.name,
             duration: plan ? '8 sessions over 4 weeks, 30 minutes each' : booking.duration ? booking.duration + ' mins' : 'N/A',
             date: plan ? plan.dateRange : booking.date,
@@ -2422,10 +2439,12 @@
             phone: booking.userPhone,
             message: (plan ? MonthlyCoaching.description(booking) + '\n\n' : '') + (booking.userMsg || 'No message') + '\n\nFeedback Link (share with customer after session): ' + feedbackLink,
             amount: '₹' + booking.price,
-            payment_id: paymentId,
-            to_email: 'yasir.grc08@gmail.com',
-            reply_to: booking.userEmail
+            payment_id: paymentId
         };
+    }
+
+    function sendEmailNotification(paymentId) {
+        const templateParams = { ...bookingOwnerParams(paymentId), to_email: 'yasir.grc08@gmail.com', reply_to: booking.userEmail };
 
         // Try EmailJS first
         if (typeof emailjs !== 'undefined') {
