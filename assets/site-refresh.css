@@ -354,6 +354,16 @@ details[open] > summary .prep-expand { transform: rotate(180deg); }
 .course-status { font-size: .85rem; color: var(--accent-l); margin: 12px 0; overflow-wrap: anywhere; }
 .course-status:empty { display: none; }
 .course-owned { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.course-restore { margin: 4px 0 18px !important; padding: 14px; border: 1px dashed var(--border); border-radius: 8px; }
+.course-restore label { font-weight: 500 !important; line-height: 1.45; }
+.course-restore code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: .78rem; }
+.course-restore-highlight { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); animation: courseRestorePulse 1.6s ease 2; }
+@keyframes courseRestorePulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
+.course-owned-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.course-owned-actions .package-book { text-decoration: none; }
+.course-owned .course-access-policy { font-size: .8rem; margin: 6px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .course-owned { flex-direction: column; align-items: stretch; } .course-owned-actions > * { flex: 1 1 140px; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .course-restore-highlight { animation: none; } }
 .course-owned p { font-size: .75rem; color: var(--text-2); margin: 6px 0 0; overflow-wrap: anywhere; }
 .course-owned .package-book { width: auto; min-width: 210px; }
 .course-reader { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 40px; margin: 28px 0; align-items: start; }
