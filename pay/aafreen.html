@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/official-site.js?v=20261206"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Secure payment — Aafreen Naaz</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,#fdf2f8,#eef2ff);color:#1e1b4b}
+.card{width:min(460px,100%);background:#fff;border-radius:20px;box-shadow:0 30px 70px -30px rgba(30,27,75,.45);padding:26px}
+.card img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
+h1{font-size:1.25rem;text-align:center;margin:0 0 4px}
+.sub{text-align:center;color:#6b6b8a;margin:0 0 18px;font-size:.92rem}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:#fdf2f8;margin-bottom:8px;font-size:.92rem}
+.row span:first-child{color:#6b6b8a;font-weight:600}.row span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.total{background:#ec4899;color:#fff}.total span:first-child{color:#fff}
+button,a.btn{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:14px;border:0;border-radius:12px;font:700 1rem Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button{background:#ec4899;color:#fff}button:disabled{opacity:.6;cursor:wait}a.btn{background:#f1f5f9;color:#1e1b4b}
+.msg{margin-top:12px;font-size:.9rem;color:#b91c1c;text-align:center;min-height:1.2em}
+.note{margin-top:14px;font-size:.78rem;color:#6b6b8a;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="https://aafreennaaz.github.io/profile.jpg" alt="">
+  <h1>Pay Aafreen Naaz</h1>
+  <p class="sub">Secure checkout by Razorpay</p>
+  <div id="summary"></div>
+  <button id="payBtn" type="button" hidden>Pay</button>
+  <a class="btn" id="backBtn" href="https://aafreennaaz.github.io/#sessions">Back to Aafreen's website</a>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="note">Payments are processed by Yasir Arafat Sharfi via Razorpay on behalf of Aafreen Naaz.</p>
+</main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="aafreen.js?v=20261206"></script>
+</body>
+</html>
