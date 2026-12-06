@@ -10,7 +10,7 @@
     const RETURN = 'https://aafreennaaz.github.io/';
     const SESSIONS = Object.freeze({
         accent: ['Learn Accent (VC)', 499, 60],
-        chat: ['Quick Chat', 39, 15],
+        chat: ['Quick Chat', 99, 15],
         keynote: ['Keynote Speaking Engagement', 1999, 0],
         leadership: ['Leadership Coaching (VC)', 249, 30],
         presentation: ['Presentation Review (VC)', 499, 60],

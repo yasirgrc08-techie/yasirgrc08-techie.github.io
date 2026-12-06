@@ -7,11 +7,11 @@ const hash = value => '#b=' + encodeURIComponent(JSON.stringify(value));
 
 test('prices and session names always come from the whitelist, never from the link', () => {
     const parsed = relay.parse(hash({ ...booking, price: 1, name: 'Anything', duration: 999 }));
-    assert.equal(parsed.price, 39);
+    assert.equal(parsed.price, 99);
     assert.equal(parsed.name, 'Quick Chat');
     assert.equal(parsed.duration, 15);
     const options = relay.options(parsed, () => {});
-    assert.equal(options.amount, 3900);
+    assert.equal(options.amount, 9900);
     assert.equal(options.name, 'Aafreen Naaz');
     assert.equal(options.notes.site_id, 'aafreen-naaz');
     assert.equal(options.notes.product_id, 'chat');
